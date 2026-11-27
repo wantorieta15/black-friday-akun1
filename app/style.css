@@ -1,0 +1,99 @@
+/* HargaJujur — hijau gelap + krem + amber. Serif untuk judul, sans untuk angka. */
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+:root {
+  --green: #14332a; --green2: #1e4d3b; --cream: #f7f2e7; --paper: #fffdf6;
+  --ink: #1c2420; --muted: #5c665f; --line: #ddd5c2; --amber: #b7791f;
+  --low: #137a3d; --lowbg: #d9f2e2; --strong: #145da8; --strongbg: #dbeafe;
+  --plain: #5c665f; --plainbg: #e8e6df; --check: #8a5a00; --checkbg: #fdf0c2;
+}
+body { margin: 0; background: var(--cream); color: var(--ink);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--green2); }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+h1 { font-size: 26px; margin: 10px 0 5px; color: var(--green); }
+h2 { font-size: 20px; margin: 22px 0 6px; color: var(--green); }
+.site { background: var(--green); color: #f2ead8; padding: 12px 20px 10px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+.brand { font: 700 26px Georgia, serif; color: #f7f2e7; text-decoration: none; }
+.brand span { color: #f2b705; }
+.site nav a { color: #dceadf; text-decoration: none; font-weight: 600; margin-right: 16px; }
+.site nav a:hover { text-decoration: underline; }
+.tag { margin: 0 0 0 auto; font-size: 12.5px; color: #bcd4c6; }
+main { max-width: 1180px; margin: 0 auto; padding: 6px 18px 30px; }
+.lede { font-size: 15.5px; color: #33413a; max-width: 860px; margin: 3px 0 10px; }
+.kpi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 10px 0; }
+.kpi div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; text-align: center; min-width: 0; }
+.kpi b { display: block; font: 700 22px Georgia, serif; color: var(--green); }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 8px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.filters > * { min-width: 0; }
+.filters input, .filters select { font: inherit; padding: 8px 9px; border: 1px solid #b9b09a;
+  border-radius: 7px; background: #fff; color: var(--ink); width: 100%; }
+.only { grid-column: 1 / -1; font-size: 13.5px; color: #33413a; display: flex; gap: 6px; align-items: center; }
+.only input { width: auto; }
+.count { font-size: 13.5px; color: var(--muted); margin: 10px 2px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--plain);
+  border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 0; }
+.card.v-terendah { border-left-color: var(--low); }
+.card.v-kuat { border-left-color: var(--strong); }
+.card.v-cek { border-left-color: var(--check); }
+.card-top { display: flex; justify-content: space-between; gap: 6px; }
+.badge { background: var(--green); color: #fff; font-weight: 800; font-size: 13px;
+  padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+.badge.big { font-size: 16px; padding: 4px 12px; }
+.vbadge { font-size: 11px; font-weight: 800; letter-spacing: .4px; padding: 3px 7px;
+  border-radius: 4px; background: var(--plainbg); color: var(--plain); white-space: nowrap; }
+.vbadge.big { font-size: 13px; padding: 5px 10px; }
+.v-terendah .vbadge { background: var(--lowbg); color: var(--low); }
+.v-kuat .vbadge { background: var(--strongbg); color: var(--strong); }
+.v-cek .vbadge { background: var(--checkbg); color: var(--check); }
+.card h3 { font-size: 16px; margin: 6px 0 2px; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.rank { display: inline-block; background: var(--amber); color: #fff; font: 700 14px Georgia, serif;
+  min-width: 26px; text-align: center; border-radius: 50%; padding: 2px 6px; margin-right: 6px; }
+.meta { color: var(--muted); font-size: 13px; margin: 0 0 6px; }
+.price { font-size: 19px; font-weight: 800; margin: 2px 0 3px; color: var(--green); }
+.price s { font-size: 15px; color: var(--muted); font-weight: 400; }
+.price.big { font-size: 30px; }
+.save { font-size: 13px; color: var(--low); font-weight: 700; }
+.save-line { font-size: 16px; font-weight: 700; color: var(--low); }
+.note { font-size: 13px; color: #33413a; margin: 3px 0 8px; flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.foot { margin: 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.buy { background: var(--green); color: #fff; font-weight: 700; text-decoration: none;
+  padding: 7px 12px; border-radius: 7px; white-space: nowrap; }
+.buy.big { font-size: 17px; padding: 10px 16px; }
+.checked { font-size: 11.5px; color: var(--muted); }
+.back { font-size: 14px; }
+.detail { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+.detail h1 { margin-top: 8px; }
+.cmp { border-collapse: collapse; width: 100%; max-width: 640px; margin: 8px 0; }
+.cmp th, .cmp td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; font-size: 14.5px; }
+.cmp th { background: #efe9d8; }
+.best-row td { font-weight: 700; background: var(--lowbg); }
+.src dt { font-weight: 700; }
+.src dd { margin: 0 0 8px; }
+.warn { background: var(--checkbg); border-radius: 7px; padding: 8px 10px; font-size: 13.5px; }
+.empty { font-size: 17px; padding: 30px 0; }
+.method li { margin-bottom: 8px; }
+footer { max-width: 1180px; margin: 0 auto; padding: 16px 18px 30px; color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .kpi { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  body { font-size: 14.5px; }
+  h1 { font-size: 24px; }
+  .grid { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr; }
+  .kpi { grid-template-columns: repeat(2, 1fr); }
+  .tag { margin: 0; }
+  main { padding: 4px 12px 24px; }
+  .price { font-size: 20px; }
+}
